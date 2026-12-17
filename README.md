@@ -293,6 +293,53 @@ See [docs/contributing.md](docs/contributing.md).
 
 Please read our [Code of Conduct](CODE_OF_CONDUCT.md) before participating.
 
+## Troubleshooting
+
+### `error[E0463]: can't find crate for 'wasm32v1-none'`
+
+The `wasm32v1-none` Rust target is not installed. Add it with:
+
+```bash
+rustup target add wasm32v1-none
+```
+
+### `ERR_PNPM_WORKSPACE_PKG_NOT_FOUND`
+
+pnpm cannot resolve workspace packages when run from a subdirectory. Run the install from the workspace root instead:
+
+```bash
+# from the repo root, not from cli/ or sdk/
+pnpm install
+```
+
+### `stellar: command not found`
+
+The Stellar CLI is not on your `PATH`. Install it by following the [Stellar CLI installation guide](https://developers.stellar.org/docs/tools/cli).
+
+### `pnpm: command not found`
+
+pnpm is not installed. Install it globally via npm:
+
+```bash
+npm install -g pnpm
+```
+
+### TypeScript `Module not found: Can't resolve '@soroban-merkle-airdrop/sdk'`
+
+The SDK package has not been built yet, so its `dist/` output is missing. Build it first:
+
+```bash
+cd sdk && pnpm build
+```
+
+### `AIRDROP_CONTRACT_ID is not set`
+
+The CLI and scripts require the contract address to be available as an environment variable. Set it before running the command:
+
+```bash
+export AIRDROP_CONTRACT_ID=C...
+```
+
 ## License
 
 MIT
