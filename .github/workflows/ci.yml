@@ -78,6 +78,9 @@ jobs:
         run: pnpm lint
         working-directory: web
         continue-on-error: true
+      - name: Test
+        run: pnpm test
+        working-directory: web
       - name: Build
         run: pnpm build
         working-directory: web
