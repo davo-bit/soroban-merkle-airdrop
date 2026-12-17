@@ -4,19 +4,25 @@ import path from "path";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: {
-    alias: {
-      // Resolve the workspace SDK package to its source so Vitest can
-      // transform it without requiring a prior `pnpm build` in the sdk package.
-      "@soroban-merkle-airdrop/sdk": path.resolve(
-        __dirname,
-        "../sdk/src/index.ts"
-      ),
-    },
-  },
   test: {
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "lcov"],
+    },
+  },
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+      // Point the SDK at a lightweight stub so tests don't need stellar-sdk
+      // The stub's symbols are fully replaced by vi.mock() in each test file.
+      "@soroban-merkle-airdrop/sdk": path.resolve(
+        __dirname,
+        "./src/test/sdk-stub.ts"
+      ),
+    },
   },
 });
