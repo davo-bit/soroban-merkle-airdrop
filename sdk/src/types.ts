@@ -51,3 +51,48 @@ export interface ClaimResult {
   address: string;
   amount: bigint;
 }
+
+// ─── Contract event types ────────────────────────────────────────────────────
+// These mirror the events emitted by the on-chain airdrop contract.
+// Each interface represents the decoded payload of one event kind.
+
+/** Emitted once when the contract is initialised (topic: `"init"`). */
+export interface InitEvent {
+  kind: "init";
+  /** The Merkle root stored in the contract. */
+  root: string;
+  /** Total token amount deposited into the airdrop. */
+  totalDeposited: bigint;
+}
+
+/** Emitted each time a claimant successfully claims tokens (topic: `"claimed"`). */
+export interface ClaimedEvent {
+  kind: "claimed";
+  /** Address that received the tokens. */
+  address: string;
+  /** Amount of tokens claimed. */
+  amount: bigint;
+}
+
+/** Emitted when unclaimed tokens are reclaimed by the admin (topic: `"reclaimed"`). */
+export interface ReclaimedEvent {
+  kind: "reclaimed";
+  /** Admin address that triggered the reclaim. */
+  admin: string;
+  /** Amount of tokens returned. */
+  amount: bigint;
+}
+
+/** Emitted when the airdrop is paused or unpaused (topic: `"paused"`). */
+export interface PausedEvent {
+  kind: "paused";
+  /** `true` if the contract is now paused; `false` if it was resumed. */
+  paused: boolean;
+}
+
+/** Union of every event the contract can emit. */
+export type AirdropEvent =
+  | InitEvent
+  | ClaimedEvent
+  | ReclaimedEvent
+  | PausedEvent;
